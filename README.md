@@ -70,21 +70,6 @@ npm run dev
 
 Sin una cuenta iniciada, funciona en **modo local** y todo queda guardado en ese navegador. Para escanear códigos desde el celular, la página tiene que abrirse por https.
 
-## Nube (Supabase)
-
-Con una cuenta, la biblioteca se sincroniza entre dispositivos. Se entra con un enlace que llega al correo, sin contraseña.
-
-1. Crea un proyecto en [supabase.com](https://supabase.com) y ejecuta `supabase/migrations/0001_anaquel.sql` en el **SQL Editor**. Crea las tablas `libros` y `notas`, las políticas de seguridad por usuario y el bucket privado `lomos` para las fotos.
-2. En **Authentication, URL Configuration**, pon la dirección de la app como Site URL y agrégala a las Redirect URLs (por ejemplo `https://cataaap24.github.io/anaquel/` y `http://localhost:5173/`).
-3. Pon la URL del proyecto y la clave publicable en `.env.production` (o en `.env.local` para desarrollo).
-
-La clave publicable es pública por diseño: va dentro del JavaScript que descarga cualquier visitante. Lo que protege los datos son las políticas RLS de la base, que solo dejan a cada usuario leer y escribir sus propios libros.
-
-## Publicación
-
-- **GitHub Pages**: el flujo `.github/workflows/pages.yml` compila y publica en cada push a `main`. En **Settings, Pages**, la fuente debe ser **GitHub Actions**.
-- **Vercel**: importa el repositorio; Vercel reconoce Vite y no necesita configuración extra.
-
 ## Cómo está hecha
 
 - React 18 con TypeScript y Vite, `motion` para las animaciones y `vite-plugin-pwa` para instalarla y usarla sin conexión.
@@ -105,4 +90,4 @@ supabase/migrations/   esquema de la base de datos
 
 ## Licencia
 
-Todos los derechos reservados. El código está publicado para que se pueda ver, no para reutilizarlo. Los detalles están en [LICENSE](LICENSE).
+Todos los derechos reservados
