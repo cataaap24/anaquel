@@ -1,0 +1,460 @@
+/* ============ Temas ============
+   Cada tema es una habitación distinta. Las variables nombran materiales
+   (pared, madera, papel) para que los componentes hablen el idioma del cuarto. */
+
+:root,
+[data-tema='nocturno'] {
+  --pared: #1f2640;
+  --pared-sombra: #171d33;
+  --madera: #6a4630;
+  --madera-borde: #43291b;
+  --madera-luz: #8c6045;
+  --tinta: #ede6d6;
+  --tinta-suave: #a7a8bd;
+  --acento: #f0c47a;
+  --acento-fuerte: #e7ad55;
+  --acento-tinta: #2b2214;
+  --papel: #f3ebd9;
+  --papel-tinta: #2d2722;
+  --papel-linea: #e2d6bd;
+  --superficie: #273050;
+  --superficie-2: #2e385c;
+  --borde: rgb(237 230 214 / 0.12);
+  --borde-fuerte: rgb(237 230 214 / 0.26);
+  --corcho: #a97a4f;
+  --carton: #b0855a;
+  --peligro: #ff9b87;
+  --luz: rgb(240 196 122 / 0.16);
+  --contorno: 0px;
+  --contorno-color: transparent;
+  --f-titulo: 'Literata Variable', Georgia, serif;
+  --f-ui: 'Schibsted Grotesk', system-ui, sans-serif;
+  --f-lomo: 'Literata Variable', Georgia, serif;
+  --f-mano: 'Caveat', cursive;
+  --radio: 10px;
+  --radio-hoja: 18px;
+  color-scheme: dark;
+}
+
+[data-tema='clasica'] {
+  --pared: #1f3529;
+  --pared-sombra: #172a20;
+  --madera: #4d2819;
+  --madera-borde: #2c150c;
+  --madera-luz: #6f3c25;
+  --tinta: #efe4c8;
+  --tinta-suave: #b5b296;
+  --acento: #cfa64f;
+  --acento-fuerte: #b98f37;
+  --acento-tinta: #21170a;
+  --papel: #f1e6cc;
+  --papel-linea: #dfd0ad;
+  --superficie: #26402f;
+  --superficie-2: #2d4a37;
+  --borde: rgb(239 228 200 / 0.13);
+  --borde-fuerte: rgb(239 228 200 / 0.28);
+  --luz: rgb(207 166 79 / 0.14);
+  --f-titulo: 'Cormorant Garamond', Georgia, serif;
+  --f-lomo: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: dark;
+}
+
+[data-tema='nordica'] {
+  --pared: #dfe4dd;
+  --pared-sombra: #d1d8cf;
+  --madera: #c9aa7f;
+  --madera-borde: #a68657;
+  --madera-luz: #dfc59f;
+  --tinta: #24302a;
+  --tinta-suave: #5a6961;
+  --acento: #3e5f78;
+  --acento-fuerte: #2f4c62;
+  --acento-tinta: #f6f8f7;
+  --papel: #fbfaf5;
+  --papel-tinta: #26302b;
+  --papel-linea: #e4e6df;
+  --superficie: #f2f4f0;
+  --superficie-2: #ffffff;
+  --borde: rgb(36 48 42 / 0.12);
+  --borde-fuerte: rgb(36 48 42 / 0.26);
+  --corcho: #c39a6b;
+  --carton: #c8a274;
+  --peligro: #b3402c;
+  --luz: rgb(255 255 255 / 0.5);
+  --f-lomo: 'Schibsted Grotesk', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+[data-tema='cuaderno'] {
+  --pared: #fbfaf4;
+  --pared-sombra: #f0eee4;
+  --madera: #ef8a62;
+  --madera-borde: #23232a;
+  --madera-luz: #f6a98a;
+  --tinta: #23232a;
+  --tinta-suave: #5c5c66;
+  --acento: #3c6fd6;
+  --acento-fuerte: #2c58b4;
+  --acento-tinta: #ffffff;
+  --papel: #fffef8;
+  --papel-tinta: #23232a;
+  --papel-linea: #cfe0f3;
+  --superficie: #ffffff;
+  --superficie-2: #fffdf3;
+  --borde: #23232a;
+  --borde-fuerte: #23232a;
+  --corcho: #f2c14e;
+  --carton: #e9b872;
+  --peligro: #d1442c;
+  --luz: transparent;
+  --contorno: 2px;
+  --contorno-color: #23232a;
+  --f-titulo: 'Gaegu', 'Comic Sans MS', cursive;
+  --f-lomo: 'Gaegu', cursive;
+  --f-mano: 'Gaegu', cursive;
+  --radio: 12px;
+  color-scheme: light;
+}
+
+[data-tema='rosa'] {
+  --pared: #f7dde4;
+  --pared-sombra: #efcdd6;
+  --madera: #f3e9e4;
+  --madera-borde: #d8bfb8;
+  --madera-luz: #fffaf8;
+  --tinta: #4a2433;
+  --tinta-suave: #8b5b6d;
+  --acento: #e0567f;
+  --acento-fuerte: #c63f68;
+  --acento-tinta: #ffffff;
+  --papel: #fff8f9;
+  --papel-tinta: #4a2433;
+  --papel-linea: #f6d3dc;
+  --superficie: #fff1f5;
+  --superficie-2: #ffffff;
+  --borde: rgb(74 36 51 / 0.13);
+  --borde-fuerte: rgb(74 36 51 / 0.26);
+  --corcho: #e9c3a8;
+  --carton: #f0c9d4;
+  --peligro: #b8322a;
+  --luz: rgb(255 255 255 / 0.4);
+  --f-titulo: 'Cormorant Garamond', Georgia, serif;
+  --f-lomo: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: light;
+}
+
+/* ============ Base ============ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--pared);
+  color: var(--tinta);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+[data-tema='cuaderno'] body {
+  background-image:
+    linear-gradient(var(--papel-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--papel-linea) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ============ Controles ============ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-fuerte);
+  background: transparent;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: var(--borde);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn-primario {
+  background: var(--acento);
+  color: var(--acento-tinta);
+  border-color: var(--acento);
+}
+
+.btn-primario:hover {
+  background: var(--acento-fuerte);
+  border-color: var(--acento-fuerte);
+}
+
+.btn-texto {
+  border-color: transparent;
+  padding: 0 10px;
+}
+
+.btn-peligro {
+  color: var(--peligro);
+  border-color: transparent;
+}
+
+.btn-icono {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+[data-tema='cuaderno'] .btn {
+  border-width: 2px;
+  border-color: var(--tinta);
+  box-shadow: 2px 2px 0 var(--tinta);
+}
+
+[data-tema='cuaderno'] .btn-texto,
+[data-tema='cuaderno'] .btn-peligro {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.campo > span {
+  font-weight: 500;
+}
+
+.entrada,
+.campo input,
+.campo select,
+.campo textarea {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde-fuerte);
+  background: var(--superficie-2);
+  color: var(--tinta);
+  font-size: 15px;
+  min-width: 0;
+}
+
+.campo textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+[data-tema='cuaderno'] .entrada,
+[data-tema='cuaderno'] .campo input,
+[data-tema='cuaderno'] .campo select,
+[data-tema='cuaderno'] .campo textarea {
+  border-width: 2px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-fuerte);
+  background: transparent;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--acento);
+  color: var(--acento-tinta);
+  border-color: var(--acento);
+}
+
+/* ============ Hojas (modales) ============ */
+
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(10 12 20 / 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.hoja {
+  width: min(680px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: var(--superficie);
+  color: var(--tinta);
+  border-radius: var(--radio-hoja);
+  border: 1px solid var(--borde);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+}
+
+[data-tema='cuaderno'] .hoja {
+  border: 2px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.hoja-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 8px;
+}
+
+.hoja-cabeza h2 {
+  font-size: 26px;
+}
+
+.hoja-cuerpo {
+  padding: 12px 22px 24px;
+}
+
+@media (max-width: 640px) {
+  .velo {
+    padding: 0;
+    align-items: end;
+  }
+  .hoja {
+    max-height: 94dvh;
+    border-radius: var(--radio-hoja) var(--radio-hoja) 0 0;
+  }
+}
+
+/* ============ Avisos ============ */
+
+.avisos {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  background: var(--tinta);
+  color: var(--pared);
+  border-radius: 999px;
+  font-size: 14px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.3);
+}
+
+.aviso button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 4px 10px;
+}
+
+@media (max-width: 700px) {
+  .avisos {
+    bottom: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

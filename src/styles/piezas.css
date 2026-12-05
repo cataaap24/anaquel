@@ -1,0 +1,450 @@
+/* ============ Piezas: lomos, ebooks, casetes, huecos y controles de búsqueda ============ */
+
+/* ---------- Barra ---------- */
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.buscador {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-fuerte);
+  color: var(--tinta-suave);
+  background: transparent;
+}
+
+.buscador input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--tinta);
+  min-width: 0;
+}
+
+.buscador:focus-within {
+  border-color: var(--acento);
+}
+
+.selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 4px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-fuerte);
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.selector select {
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-weight: 500;
+  padding: 0 6px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.selector select option {
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+[data-tema='cuaderno'] .buscador,
+[data-tema='cuaderno'] .selector {
+  border: 2px solid var(--tinta);
+  background: var(--superficie);
+}
+
+.deco {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8px;
+}
+
+.deco-vela .llama,
+.deco-vela .llama-halo {
+  transform-origin: 19px 26px;
+  animation: titilar 3.2s ease-in-out infinite;
+}
+
+@keyframes titilar {
+  0%, 100% { transform: scale(1) rotate(0); }
+  30% { transform: scale(0.94, 1.06) rotate(-2deg); }
+  60% { transform: scale(1.03, 0.97) rotate(1.5deg); }
+}
+
+/* ---------- Lomos ---------- */
+
+.lomo {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ct);
+  background-color: var(--c);
+  border-radius: 3px 3px 1px 1px;
+  box-shadow:
+    inset 0 0 0 var(--contorno) var(--contorno-color),
+    inset 0 7px 6px -5px rgb(255 255 255 / calc(var(--desgaste) * 0.7)),
+    inset 0 -7px 6px -5px rgb(255 255 255 / calc(var(--desgaste) * 0.55)),
+    1px 0 0 rgb(0 0 0 / 0.28);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+  text-align: center;
+}
+
+button.lomo { cursor: pointer; }
+
+.lomo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.32) 0%,
+    rgb(255 255 255 / 0.1) 12%,
+    rgb(255 255 255 / 0.17) 26%,
+    rgb(255 255 255 / 0) 50%,
+    rgb(0 0 0 / 0.08) 78%,
+    rgb(0 0 0 / 0.34) 100%
+  );
+}
+
+.lomo-h::after {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.12) 0%,
+    rgb(255 255 255 / 0.04) 30%,
+    rgb(0 0 0 / 0) 55%,
+    rgb(0 0 0 / 0.3) 100%
+  );
+}
+
+[data-tema='cuaderno'] .lomo::after { opacity: 0.35; }
+
+.lomo-v {
+  width: var(--grueso);
+  height: var(--largo);
+  flex-direction: column;
+  padding: 14px 0 10px;
+}
+
+button.lomo-v:hover,
+button.lomo-v:focus-visible {
+  transform: translateY(-12px);
+}
+
+.lomo-v .lomo-titulo {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--fuente);
+  font-size: var(--tam);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.lomo-autor {
+  font-family: var(--fuente);
+  font-size: 10px;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.lomo-v .lomo-autor {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 46px;
+  margin-top: 8px;
+}
+
+.lomo-versalitas .lomo-titulo { font-variant: small-caps; letter-spacing: 0.06em; }
+
+.lomo-h {
+  width: var(--largo);
+  height: var(--grueso);
+  flex-direction: row;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 2px;
+}
+
+button.lomo-h:hover,
+button.lomo-h:focus-visible {
+  transform: translateX(8px);
+}
+
+.lomo-h .lomo-titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-family: var(--fuente);
+  font-size: var(--tam);
+  font-weight: 500;
+}
+
+/* Texturas */
+.tex-tela {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 3px);
+}
+
+.tex-cuero {
+  background-image:
+    radial-gradient(circle at 40% 25%, rgb(255 255 255 / 0.1), transparent 55%),
+    radial-gradient(rgb(0 0 0 / 0.14) 0.8px, transparent 1.4px);
+  background-size: 100% 100%, 4px 5px;
+}
+
+.tex-papel {
+  background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 2px, transparent 2px 5px);
+}
+
+.lomo-foto {
+  background-size: cover;
+  background-position: center;
+}
+
+.lomo-foto::after { opacity: 0.55; }
+
+/* Bandas doradas del lomo, en cuero o con letra clásica */
+.lomo-bandas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    linear-gradient(var(--ct), var(--ct)) 0 9px / 100% 1.5px no-repeat,
+    linear-gradient(var(--ct), var(--ct)) 0 13px / 100% 1px no-repeat,
+    linear-gradient(var(--ct), var(--ct)) 0 calc(100% - 9px) / 100% 1.5px no-repeat,
+    linear-gradient(var(--ct), var(--ct)) 0 calc(100% - 13px) / 100% 1px no-repeat;
+}
+
+.lomo-h.lomo-bandas::before {
+  background:
+    linear-gradient(var(--ct), var(--ct)) 9px 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--ct), var(--ct)) 13px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--ct), var(--ct)) calc(100% - 9px) 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--ct), var(--ct)) calc(100% - 13px) 0 / 1px 100% no-repeat;
+}
+
+/* Polvo: grano gris que se asienta sobre los pendientes olvidados */
+.lomo-polvo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(var(--polvo) * 0.85);
+  background:
+    linear-gradient(to bottom, rgb(205 198 182 / 0.55), rgb(205 198 182 / 0.12) 40%, transparent 65%),
+    radial-gradient(rgb(225 219 204 / 0.55) 0.6px, transparent 1.1px) 0 0 / 9px 7px,
+    radial-gradient(rgb(200 194 178 / 0.45) 0.6px, transparent 1.1px) 4px 3px / 13px 11px;
+}
+
+/* ---------- Ebook y audiolibro en la repisa ---------- */
+
+.tableta {
+  width: 66px;
+  height: 152px;
+  margin: 0 8px 0 10px;
+  padding: 6px 5px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #1c1c22;
+  box-shadow: inset 0 0 0 1px #3a3a44, 0 4px 10px rgb(0 0 0 / 0.35);
+  transform: rotate(-6deg);
+  transform-origin: bottom right;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: var(--contorno) solid var(--contorno-color);
+}
+
+.tableta:hover,
+.tableta:focus-visible {
+  transform: rotate(-2deg) translateY(-8px);
+}
+
+.tableta-pantalla {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #e9e7e0;
+}
+
+.tableta-pantalla .portada {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  font-size: 11px;
+}
+
+.casete {
+  width: 60px;
+  height: 92px;
+  margin: 0 4px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  border-radius: 5px;
+  background: #2c2c34;
+  box-shadow: inset 0 0 0 1px #4a4a56;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: var(--contorno) solid var(--contorno-color);
+}
+
+.casete:hover,
+.casete:focus-visible {
+  transform: translateY(-10px);
+}
+
+.casete-etiqueta {
+  flex: 1;
+  background: var(--c);
+  color: var(--ct);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 4px 3px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  text-align: left;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.casete-ventana {
+  height: 22px;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.casete-ventana i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px dotted #ddd6c5;
+}
+
+.casete:hover .casete-ventana i { animation: girar 1.4s linear infinite; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Libro prestado: hueco con nota ---------- */
+
+.hueco {
+  position: relative;
+  padding: 0;
+  margin: 0 2px;
+  border: 1.5px dashed rgb(255 255 255 / 0.2);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: rgb(0 0 0 / 0.12);
+}
+
+[data-tema='nordica'] .hueco,
+[data-tema='cuaderno'] .hueco {
+  border-color: rgb(0 0 0 / 0.25);
+  background: rgb(0 0 0 / 0.04);
+}
+
+.hueco-nota {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: calc(100% + 4px);
+  padding: 8px 7px 10px;
+  transform: translateX(-50%) rotate(-4deg);
+  pointer-events: none;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  font-family: var(--f-mano);
+  font-size: 14px;
+  line-height: 1.1;
+  text-align: left;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.3);
+  z-index: 3;
+  border: var(--contorno) solid var(--contorno-color);
+}
+
+.hueco-nota b {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.hueco-nota::before {
+  /* cinta adhesiva */
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 46px;
+  height: 16px;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgb(240 230 200 / 0.6);
+}
+
+.pagina-rapida {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.pagina-rapida input {
+  width: 72px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--borde-fuerte);
+  background: transparent;
+  color: var(--tinta);
+  text-align: center;
+}
+
+.pagina-rapida .btn { width: 36px; height: 36px; }
+.pagina-rapida .btn:disabled { opacity: 0.4; cursor: default; }
+
